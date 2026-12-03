@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>具身手记 · 机械臂</title>
+  <rect x="1" y="1" width="46" height="46" rx="8" fill="#f2b780"/>
+  <g fill="none" stroke="#101a29" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15 31 20.5 12.5 34 19" stroke-width="5.2"/>
+    <path d="M34 19v3.8 M34 22.8l-4.7 3.6.6 4.4 2.1 1.1 M34 22.8l5 2.8 1.1 4.3-1.8 1.8" stroke-width="2.7"/>
+  </g>
+  <g fill="#101a29">
+    <path d="M9 36.5v-5a6 6 0 0 1 12 0v5zM7 37h16a2 2 0 0 1 2 2v1.5H5V39a2 2 0 0 1 2-2z"/>
+    <circle cx="20.5" cy="12.5" r="5.1"/>
+    <circle cx="34" cy="19" r="3.1"/>
+  </g>
+  <g fill="#f2b780">
+    <circle cx="15" cy="31.5" r="2.1"/>
+    <circle cx="20.5" cy="12.5" r="1.9"/>
+  </g>
+</svg>

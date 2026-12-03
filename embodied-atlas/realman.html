@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a101e">
+<title>睿尔曼真机专题 · 具身手记</title><meta name="description" content="睿尔曼机械臂研究专题，覆盖桌面记忆操作、移动抓取、双臂协作与灵巧抓取，附硬件配置、实机试验结果及部署接口。"><link rel="icon" href="favicon.svg?v=arm" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=meteor-visibility-20261202">
+  <script defer src="meteors.js?v=visible-20261202"></script><link rel="stylesheet" href="realman.css?v=dossier-20261202">
+<script defer src="papers.js"></script><script defer src="realman.js?v=dossier-20261202"></script><script defer src="realman-page.js?v=dossier-20261202"></script></head><body id="top"><a class="skip" href="#inventory">跳至专题索引</a><header class="masthead"><div class="wrap navigation"><a class="wordmark" href="index.html"><img src="favicon.svg?v=arm" width="34" height="34" alt=""><span class="brand-stack"><strong>具身手记</strong><small>EMBODIED FIELDNOTES</small></span></a><nav aria-label="站内导航"><a href="index.html#exhibit">现场展映</a><a href="index.html#papers">文献库</a><a href="robot-use.html">机器人操作智能体</a><a href="index.html#films">真机演示</a><a href="realman.html" aria-current="page">睿尔曼专题</a><a href="guide.html">评测基准</a></nav></div></header>
+<main>
+  <section class="dossier-cover">
+    <div class="wrap dossier-intro">
+      <div>
+        <p class="kicker" lang="en">Hardware dossier / RealMan</p>
+        <h1>睿尔曼<br><span>真机档案</span></h1>
+        <p>本专题汇集睿尔曼 RM65 六轴、RM75 七轴等平台上的具身操作研究。每项工作从机械臂、末端执行器和传感器配置出发，说明策略如何完成任务，并列出作者报告的试验条件与结果。代表性实验覆盖桌面顺序操作、移动抓取、双臂协作和多指抓取。</p>
+        <a href="#inventory">查阅研究证据索引 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <a href="index.html#film/dynamoma"><img src="assets/stills/dynamoma.webp" width="920" height="520" alt="DynaMOMA 论文展示的移动抓取实机序列"><span>查看实机序列 ↗</span></a>
+        <figcaption><strong>DynaMOMA</strong>　RM65-6F 搭载于 Hexmove Echo 差速底盘，腕部 D455 持续观测目标。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap dossier-main">
+    <nav class="dossier-nav" aria-label="本页目录"><a href="#field">平台与实验</a><a href="#inventory">研究证据</a><a href="#resources">工程资源</a><a href="#protocol">部署与评测</a></nav>
+
+    <section id="field">
+      <p class="kicker" lang="en">Field studies</p>
+      <h2>典型平台与实机实验</h2>
+      <p class="dossier-lede">固定单臂、移动操作、双臂协作和多指抓取对策略提出了不同要求。下面四项实验分别考察历史记忆、目标运动预测、动作选择及失败后的重试。每项结果对应各自的硬件和测试条件。</p>
+      <div class="studies">
+        <article>
+          <a href="index.html#film/memoact"><img src="assets/stills/memoact.webp" loading="lazy" alt="MemoAct 的 RM65-B 工作台与按序操作的三枚按钮"></a>
+          <p>固定工位 · RM65-B 与平行夹爪</p>
+          <h3><a href="article.html?paper=memoact">MemoAct · 操作顺序记忆</a></h3>
+          <div>桌面布局几乎不变，正确的下一个按钮却取决于机械臂刚按过哪一枚。MemoAct 保留近期观测，并压缩更早的历史供策略检索。全局 D455 和腕部 D435 提供两个视角，分别覆盖桌面布局与末端接触区域。</div>
+          <p class="study-result">四项记忆任务各测试 20 次。按序按键成功 14/20，按阶段抓放碗成功 19/20。</p>
+          <div class="study-links"><a class="study-link" href="index.html#film/memoact">观看按键实验 ↗</a><a class="study-link" href="https://arxiv.org/html/2603.18494v2#S4.T3">原文表 III ↗</a></div>
+        </article>
+        <article>
+          <a href="index.html#film/dynamoma"><img src="assets/stills/dynamoma.webp" loading="lazy" alt="搭载 RM65-6F 的差速移动平台接近人手中的目标"></a>
+          <p>移动操作 · RM65-6F 与差速底盘</p>
+          <h3><a href="article.html?paper=dynamoma">DynaMOMA · 运动目标抓取</a></h3>
+          <div>人手递物时，目标会在底盘接近、机械臂伸展的过程中继续移动。DynaMOMA 从腕部点云估计短时抓取位姿轨迹，协调底盘速度和机械臂动作，使夹爪在预计接触位置与物体对齐。</div>
+          <p class="study-result">在实机测试中，自然递物成功 16/20。人在接近时拉远或左右晃动目标，成功 14/22。</p>
+          <div class="study-links"><a class="study-link" href="index.html#film/dynamoma">查看实机序列 ↗</a><a class="study-link" href="https://arxiv.org/html/2606.25295v1#S4.SS4">原文实机实验 ↗</a></div>
+        </article>
+        <article>
+          <a href="index.html#film/taco-laptop"><img src="assets/stills/taco-laptop.webp" loading="lazy" alt="TACO 的双臂工位、笔记本电脑和充电器"></a>
+          <p>双臂协作 · 双 RM75-6F 与 Robotiq 夹爪</p>
+          <h3><a href="article.html?paper=taco">TACO · 双臂动作选择</a></h3>
+          <div>收纳笔记本需要连续完成合盖、拔出充电器与归置。TACO 在同一观测下生成多段候选动作，用成功示范训练的估计器评估每段动作的熟悉程度，再执行得分最高的一段。</div>
+          <p class="study-result">在接书归架、整理纸笔等五项真机任务上，加入 TACO 后，π₀ 的平均成功率由 40% 提升至 56%。</p>
+          <div class="study-links"><a class="study-link" href="index.html?film-work=taco#films">观看两个任务 ↗</a><a class="study-link" href="https://arxiv.org/html/2512.02834v1#S5.SS2">原文实机实验 ↗</a></div>
+        </article>
+        <article>
+          <a href="index.html#film/dexgraspvla"><img src="assets/stills/dexgraspvla.webp" loading="lazy" alt="DexGraspVLA 控制多指灵巧手接近桌面上的笔"></a>
+          <p>灵巧抓取 · RM75-6F 与 PsiBot G0-R</p>
+          <h3><a href="article.html?paper=dexgraspvla">DexGraspVLA · 指令引导的多指抓取</a></h3>
+          <div>机械臂负责将手送至目标附近，多指手需要根据物体的形状调整抓姿。上层模型依指令定位和检查目标，低层策略利用跟踪掩码与视觉特征生成手臂和手指动作。抓取失手后，系统可以根据新图像重新尝试。</div>
+          <p class="study-result">在未见物体、背景与光照的测试组合中，首次抓取成功率为 90.8%，每回合最多尝试三次时为 96.9%。</p>
+          <div class="study-links"><a class="study-link" href="index.html#film/dexgraspvla">观看灵巧手取笔 ↗</a><a class="study-link" href="https://arxiv.org/html/2502.20900v2">原文表 1 ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="inventory">
+      <p class="kicker" lang="en">Evidence index</p>
+      <h2>研究证据索引</h2>
+      <p class="dossier-lede">索引按睿尔曼硬件在研究中的实际作用分组。例如 RADAR 在 RM65-B 上演示了折毛巾，其批量成功率来自 RLBench 仿真。KITE 则使用真实抓取失败的视频研究故障诊断。两者分别归入实机展示与数据分析。</p>
+      <div id="grade-tabs" class="grade-tabs" role="group" aria-label="按睿尔曼证据筛选"></div>
+      <p id="grade-explanation" class="grade-explanation"></p>
+      <p id="grade-status" role="status" aria-live="polite"></p>
+      <div id="realman-list"></div>
+    </section>
+
+    <section id="resources">
+      <p class="kicker" lang="en">Engineering resources</p>
+      <h2>数据、模型与执行接口</h2>
+      <p class="dossier-lede">复现一个策略需要把相机图像、关节状态和夹爪开合量转换为训练时使用的输入，再将预测结果映射到控制器。下列资源分别覆盖遥操作采集、策略权重、仿真任务和驱动适配，可按所需环节查阅。</p>
+      <div id="engineering-list" class="engineering-list"></div>
+    </section>
+
+    <section id="protocol">
+      <p class="kicker" lang="en">Deployment and evaluation</p>
+      <h2>真机部署与评测协议</h2>
+      <p class="dossier-lede">跨工作复现时，实验记录至少应能还原四个环节，包括策略控制了哪些自由度、何时收到新观测、什么条件算成功，以及失败后由谁恢复。以下用公开实验说明这些差异如何影响结果解读。</p>
+      <div class="protocol">
+        <article><h3>本体配置与动作表示</h3><p>注明机械臂具体后缀、夹爪或灵巧手、相机安装位置和工具中心点。RM65 有六个运动关节，6F 标记腕部六维力传感配置。还需核对模型输出的是关节目标、末端位姿还是位姿增量，以及夹爪通道的单位和开闭方向。VITRA 的论文硬件脚注与采集数据的 URDF 使用了不同后缀，部署时应分别对照。</p><a href="article.html?paper=vitra">VITRA 硬件记录 ↗</a></article>
+        <article><h3>观测、推理与执行时序</h3><p>对齐图像采集、推理返回和动作生效的时间戳，记录每次预测及实际执行的动作步数。VideoVLA 在单张 H100 上约用 1.1 秒预测 13 帧视频和 6 步动作，每轮执行前 3 步后重新观测。比较系统响应速度时，模型调用频率和实际控制频率应分别报告。</p><a href="article.html?paper=videovla">VideoVLA 真机时序 ↗</a></article>
+        <article><h3>任务成功与泛化条件</h3><p>为每种物体、初始布局和指令记录试次数及成功次数，另列新物体、背景变化和技能迁移的测试条件。CogACT 的积木搬放任务同时评价抓取与叠放，两阶段平均分为 60.4%，最终叠放成功率为 33.3%。报告阶段分数时应同时给出整任务的终止判据。</p><a href="article.html?paper=cogact">CogACT 计分协议 ↗</a></article>
+        <article><h3>失败归因与恢复</h3><p>记录首次失败的环节，例如目标定位、接触、保持抓握或放置，再注明是否允许重试和人工接管。UniManip 在操作图中保存任务状态，从失败步骤局部恢复。RADAR 在操作后通过视觉问答检查目标状态，再调度复位。这两类恢复机制应同时记录首次成功、恢复后成功及耗时。</p><a href="article.html?paper=unimanip">UniManip 操作图 ↗</a>　<a href="article.html?paper=radar">RADAR 验证与复位 ↗</a></article>
+      </div>
+      <h3 class="deployment-sources">厂商技术文档</h3>
+      <div id="deployment-links" class="deployment-links"></div>
+    </section>
+  </div>
+</main><footer class="site-footer"><div class="wrap footer"><a class="wordmark" href="index.html"><img src="favicon.svg?v=arm" width="30" height="30" alt=""><span class="brand-stack"><strong>具身手记</strong><small>EMBODIED FIELDNOTES</small></span></a><a href="#top">回到页首 ↑</a></div></footer></body></html>

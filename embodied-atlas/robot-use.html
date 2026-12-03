@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a101e">
+  <meta name="description" content="从直接输出位姿到编写程序、调度技能，按执行接口、模型更新与实验证据查阅机器人操作智能体研究。">
+  <title>机器人操作智能体 · 具身手记</title>
+  <link rel="icon" href="favicon.svg?v=arm" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=inline-films-20261202"><link rel="stylesheet" href="robot-use.css?v=20261203">
+  <script defer src="meteors.js?v=visible-20261202"></script>
+  <script defer src="papers.js"></script><script defer src="publications.js"></script>
+  <script defer src="films.js"></script><script defer src="tasks.js"></script>
+  <script defer src="institutions.js?v=priority-20261201"></script><script defer src="training-free.js"></script>
+  <script defer src="motion-control.js"></script><script defer src="taxonomy.js?v=method-families-20261203"></script>
+  <script defer src="company-models.js"></script><script defer src="company-china.js?v=method-families-20261203"></script>
+  <script defer src="company-global.js?v=method-families-20261203"></script><script defer src="company-labs.js?v=method-families-20261203"></script>
+  <script defer src="rua-records.js?v=20261203"></script><script defer src="rua-taxonomy.js?v=method-families-20261203"></script>
+  <script defer src="robot-use.js?v=20261203"></script>
+</head>
+<body id="top">
+<a class="skip" href="#catalogue">跳至专题目录</a>
+<header class="masthead"><div class="wrap navigation">
+  <a class="wordmark" href="index.html"><img src="favicon.svg?v=arm" width="34" height="34" alt=""><span class="brand-stack"><strong>具身手记</strong><small>EMBODIED FIELDNOTES</small></span></a>
+  <nav aria-label="站内导航"><a href="index.html#exhibit">现场展映</a><a href="index.html#papers">文献库</a><a href="robot-use.html" aria-current="page">机器人操作智能体</a><a href="index.html#films">真机演示</a><a href="realman.html">睿尔曼专题</a><a href="guide.html">评测基准</a></nav>
+</div></header>
+<main class="wrap rua-layout">
+  <header class="rua-head">
+    <div><p class="kicker" lang="en">Robot Use Agent</p><h1>机器人操作智能体</h1>
+    <p>同一句“把物体放回原处”，可以交给模型预测下一步位姿，写成带视觉反馈的程序，也可以拆给几个已经学会的技能。它们在机器人上执行什么？一次失败之后，改变的是程序、记忆，还是模型权重？</p>
+    <nav class="rua-jump" aria-label="专题导览"><a href="#catalogue">方法索引</a><a href="#dynamics">世界模型与梯度</a><a href="#resources">算力与费用</a></nav></div>
+    <figure class="rua-cover"><a href="article.html?paper=pear#media"><img src="assets/stills/pear.webp" alt="PEAR 的双臂机器人在桌面上用三角尺推动积木" width="680" height="383"></a><figcaption><a href="article.html?paper=pear#media">PEAR · 双臂积木对齐 ↗</a></figcaption></figure>
+  </header>
+  <section id="catalogue" class="rua-section">
+    <div class="rua-section-head"><div><p class="kicker" lang="en">Research index</p><h2>方法索引</h2></div><a id="family-link" class="route-link" href="index.html?family=Robot+Use+Agent+%C2%B7+机器人操作智能体#papers">在文献库中筛选 →</a></div>
+    <p class="rua-deck" id="route-count"></p>
+    <div class="rua-directory" id="route-groups"></div>
+  </section>
+  <section id="dynamics" class="rua-section">
+    <div class="rua-section-head"><div><p class="kicker" lang="en">World models</p><h2>梯度最终更新谁？</h2></div></div>
+    <p class="rua-deck">世界模型可以用来试动作、生成训练样本，或直接给控制器提供梯度。沿着优化目标往回看，这几种方法的区别最清楚。</p>
+    <div class="rua-comparison">
+      <article><h3><a href="article.html?paper=diffvl#agent-evidence">DiffVL ↗</a></h3><strong>当前任务的动作序列</strong><p>GPT-4 把语言要求翻成可微目标。优化器穿过软体仿真，调整这一条轨迹上的动作。</p></article>
+      <article><h3><a href="article.html?paper=dreamplan#agent-evidence">DreamPlan ↗</a></h3><strong>高层 VLM 规划器</strong><p>动作条件视频模型预演候选计划。GPT-4o 对结果排序，ORPO 用形成的偏好对更新规划器。</p></article>
+      <article><h3><a href="article.html?paper=objmimic#agent-evidence">ObjMimic ↗</a></h3><strong>可重复使用的连续策略</strong><p>参考物体轨迹给出目标。跟踪误差经过学习到的接触动力学回传，在可靠方向上更新连续 actor。</p></article>
+      <article><h3><a href="article.html?paper=dlo-lab#agent-evidence">DLO-Lab ↗</a></h3><strong>VLM 实验中的候选动作</strong><p>VLM 提议抓取点或分解目标，附录 C.3、C.4 用 CMA-ES 搜索。论文将基于梯度的控制算法放在另一组实验中评估。</p></article>
+    </div>
+  </section>
+  <section id="resources" class="rua-section">
+    <div class="rua-section-head"><div><p class="kicker" lang="en">Compute &amp; cost</p><h2>算力与费用</h2></div></div>
+    <div class="rua-cost"><div><h3>先看计量单位</h3><p>AMP1 披露的约 1.39 美元是 Opus 5.5 在 RoboLab-120 中<strong>每个评测回合</strong>的平均模型调用费。真机的 108 次试验使用另一套任务与设备。</p><a class="route-link" href="article.html?paper=amp1#agent-evidence">查阅 AMP1 的计算口径 ↗</a>
+      <p>论文条目保留原作者使用的模型和教师。作者报告的金额、根据公开用量所作的折算分别注明实验阶段、币种与分母。只公布显卡配置或 token 总量时，具体开销仍取决于运行时长或用量构成。</p></div>
+    <div class="rua-estimate"><h3>国产模型替代测算</h3><p>输入一项工作预计消耗的 token，按所选模型的公开单价估算一次调用或一整组实验的 API 费用。GPU 租用与机器人运行另计。</p>
+      <label>计费方案<select id="rate"><option value="qwen">Qwen3.8-Flash · 北京</option><option value="deepseek-off">DeepSeek-V4.1-Flash · 空闲</option><option value="deepseek-peak">DeepSeek-V4.1-Flash · 高峰</option></select></label>
+      <div class="rua-amounts"><label>未命中输入<input id="uncached" type="number" min="0" step="1" placeholder="token"></label><label>命中输入<input id="cached" type="number" min="0" step="1" placeholder="token"></label><label>输出<input id="output" type="number" min="0" step="1" placeholder="token"></label></div>
+      <output id="estimate" aria-live="polite">输入用量后显示估算金额</output>
+      <small id="unit-prices"></small><small>2026.12.03 · 自动缓存。<a id="price-source" href="https://help.aliyun.com/zh/model-studio/qwen3-8-flash" target="_blank" rel="noopener noreferrer">官方定价 ↗</a></small>
+    </div></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer"><a href="index.html">具身手记</a><a href="#top">回到页首</a></div></footer>
+</body></html>
