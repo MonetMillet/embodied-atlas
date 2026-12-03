@@ -50,7 +50,7 @@
     byId('library-link').href = returnUrl;
     document.querySelector('.masthead a[href="index.html#papers"]').href = returnUrl;
   }
-  document.title = paper.name + ' · 具身手记';
+  document.title = paper.name + ' · 具身图录';
   document.querySelector('meta[name="description"]').content = reading.tldr;
   const browse = filters => 'index.html?' + new URLSearchParams(filters) + '#papers';
   const crumb = byId('read-category');
