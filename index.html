@@ -2,11 +2,165 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Embodied Atlas · 具身手记</title>
-  <script>const entry = location.protocol === "file:" ? "embodied-atlas/index.html" : "embodied-atlas/";
-    location.replace(entry + location.search + location.hash);</script>
-  <meta http-equiv="refresh" content="0;url=embodied-atlas/index.html">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a101e">
+  <meta name="description" content="以真机影像和可核查的一手证据，查阅世界动作模型、机器人智能体与强化学习。按研究方向、机器人品牌和发表记录检索。">
+  <title>具身手记 · Embodied Fieldnotes</title>
+  <link rel="icon" href="favicon.svg?v=arm" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=method-families-20261203">
+  <script defer src="meteors.js?v=visible-20261202"></script>
+  <link rel="preload" href="assets/fonts/fieldnotes-en-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/night-sky.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/planet-preview.webp?v=open-shell-20261201" as="image" fetchpriority="high">
+  <script defer src="papers.js"></script>
+  <script defer src="tasks.js"></script>
+  <script defer src="publications.js"></script>
+  <script defer src="films.js"></script>
+  <script defer src="institutions.js?v=priority-20261201"></script>
+  <script defer src="training-free.js"></script>
+  <script defer src="motion-control.js"></script>
+  <script defer src="company-media-china.js"></script>
+  <script defer src="company-media-global.js"></script>
+  <script defer src="company-media-labs.js"></script>
+  <script defer src="research-media.js"></script>
+  <script defer src="taxonomy.js?v=method-families-20261203"></script>
+  <script defer src="featured.js?v=motion-20261130"></script>
+  <script defer src="company-models.js"></script>
+  <script defer src="company-china.js?v=method-families-20261203"></script>
+  <script defer src="company-global.js?v=method-families-20261203"></script>
+  <script defer src="company-labs.js?v=method-families-20261203"></script>
+  <script defer src="rua-records.js?v=20261203"></script>
+  <script defer src="rua-taxonomy.js?v=method-families-20261203"></script>
+  <script defer src="planet-atlas.js?v=open-shell-20261201"></script>
+  <script defer src="planet-renderer.js?v=open-shell-20261201"></script>
+  <script defer src="card-sources.js?v=inline-films-20261202"></script>
+  <script defer src="app.js?v=method-families-20261203"></script>
 </head>
-<body><a href="embodied-atlas/index.html">进入 Embodied Atlas</a></body>
-</html>
+<body id="top">
+  <a class="skip" href="#papers">跳至文献库</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="s-reset" viewBox="0 0 24 24"><path d="M3.5 5.5v5h5M4.5 9.5a8 8 0 1 1 .5 6.5"/></symbol>
+    <symbol id="s-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+    <symbol id="s-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+    <symbol id="s-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="s-forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="s-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="s-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 5l3 5m3-5 3 5"/></symbol>
+    <symbol id="s-image" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 16 4.5-4 3.5 3 3.7-5 4.3 5.5"/></symbol>
+    <symbol id="s-filter" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  </svg>
+  <header class="masthead cover-header">
+    <div class="wrap navigation">
+      <a class="wordmark" href="#top" aria-label="具身手记首页"><img src="favicon.svg?v=arm" width="34" height="34" alt=""><span class="brand-stack"><strong>具身手记</strong><small>EMBODIED FIELDNOTES</small></span></a>
+      <nav aria-label="站内导航"><a href="#exhibit">现场展映</a><a href="#papers">文献库</a><a href="robot-use.html">机器人操作智能体</a><a href="#films">真机演示</a><a href="realman.html">睿尔曼专题</a><a href="guide.html">评测基准</a></nav>
+    </div>
+  </header>
+  <main>
+    <section id="exhibit" class="exhibition" aria-labelledby="exhibit-heading">
+      <div class="cover-sky" aria-hidden="true"></div>
+      <div class="projector">
+        <div class="cover-art" aria-hidden="true">
+          <div class="cover-paintings">
+            <img class="is-current" src="assets/night-sky.webp" width="1774" height="887" alt="" fetchpriority="high">
+            <img data-src="assets/nocturnes/lagoon.webp" width="1774" height="887" alt="" decoding="async" fetchpriority="low">
+            <img data-src="assets/nocturnes/embers.webp" width="1774" height="887" alt="" decoding="async" fetchpriority="low">
+          </div>
+        </div>
+        <span class="cover-stars" aria-hidden="true"></span>
+        <div class="wrap cosmos-layout">
+          <div class="cosmos-copy">
+            <p class="cover-byline"><span class="reel-mark" aria-hidden="true"></span><strong>王朝阳</strong> · 真机研究汇报</p>
+            <h1 id="exhibit-heading">
+              <span class="title-zh">具身手记</span>
+              <span class="title-en" lang="en">Embodied Fieldnotes</span>
+            </h1>
+            <p class="cosmos-intro">世界动作模型、机器人学习与智能体</p>
+            <div class="screen-actions">
+              <a class="hero-action hero-primary" href="#papers">文献库<svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a>
+              <a class="hero-action hero-secondary" href="#films"><svg class="icon" aria-hidden="true"><use href="#s-play"/></svg>真机演示</a>
+            </div>
+            <div id="archive-stats" class="archive-stats" aria-label="收录规模"></div>
+          </div>
+          <div class="planet-column">
+            <div id="planet-view" class="planet-view" role="group" tabindex="0" aria-label="可旋转的真机影像星球" aria-describedby="planet-help">
+              <img class="planet-preview" src="assets/planet-preview.webp?v=open-shell-20261201" width="720" height="720" alt="" fetchpriority="high">
+              <canvas id="planet" aria-hidden="true"></canvas>
+              <div id="planet-tip" class="planet-tip" aria-hidden="true" hidden></div>
+              <p id="planet-loading" class="visually-hidden" role="status">正在载入交互画格</p>
+            </div>
+            <p class="visually-hidden" id="planet-help">拖动旋转，点选画格查看素材。键盘可用方向键转动、回车打开。</p>
+          </div>
+        </div>
+      </div>
+      <div class="reel-band"><div class="wrap globe-console">
+        <div class="selection"><a id="globe-open" href="#films"><strong id="selection-name">真机实验</strong><span id="selection-task"></span></a></div>
+        <div class="console-actions" role="group" aria-label="星球播放控制">
+          <button id="prev-scene" aria-label="选择上一个素材" title="选择上一个素材" type="button"><svg class="icon" aria-hidden="true"><use href="#s-forward"/></svg></button>
+          <button id="motion-toggle" type="button" aria-label="暂停动态" title="暂停动态"><svg class="icon" aria-hidden="true"><use href="#s-pause"/></svg></button>
+          <button id="next-scene" aria-label="选择下一个素材" title="选择下一个素材" type="button"><svg class="icon" aria-hidden="true"><use href="#s-forward"/></svg></button>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="papers" class="index-section" aria-labelledby="paper-heading"><div class="wrap">
+      <div class="section-title">
+        <div><p class="kicker">Research catalogue</p><h2 id="paper-heading">研究文献库</h2></div>
+        <a class="route-link" id="company-index-link" href="?source=企业模型#papers">企业模型索引</a>
+      </div>
+      <div class="catalogue">
+        <details id="filter-panel" class="filter-panel" open>
+          <summary><span><svg class="icon"><use href="#s-filter"/></svg>筛选研究</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="filter-body">
+            <div class="institution-field">
+              <label class="select-filter"><span>研究机构</span><select id="institution"></select></label>
+              <div id="institution-shortcuts" class="institution-shortcuts" role="group" aria-label="常用机构"></div>
+            </div>
+            <label class="select-filter"><span>方法大类</span><select id="family" aria-describedby="family-note"></select></label>
+            <p class="family-note" id="family-note" hidden></p>
+            <a id="rua-guide-link" class="route-link" href="robot-use.html" hidden>查阅操作智能体专题 →</a>
+            <a id="language-tag-link" class="route-link" href="?tag=LLM%2FVLM#papers" hidden>跨分类查阅 LLM/VLM →</a>
+            <label class="select-filter" hidden><span>细分方向</span><select id="topic"></select></label>
+            <label class="select-filter"><span>交叉标签</span><select id="tag"></select></label>
+            <label class="select-filter"><span>机器人品牌</span><select id="brand" aria-label="机器人品牌"></select></label>
+            <label class="select-filter"><span>真机任务</span><select id="work-task" aria-label="真机任务"></select></label>
+            <label class="select-filter"><span>发表状态</span><select id="pub-status" aria-label="发表状态"></select></label>
+            <label class="select-filter"><span>会议与发表渠道</span><select id="venue" aria-label="会议与发表渠道"></select></label>
+            <label class="select-filter"><span>收录专题</span><select id="source" aria-label="收录来源"></select></label>
+            <label class="check-filter"><input id="with-media" type="checkbox">仅看含真机素材的研究</label>
+            <button id="clear-filters" type="button" class="reset"><svg class="icon" aria-hidden="true"><use href="#s-reset"/></svg>清除筛选</button>
+          </div>
+        </details>
+        <div class="catalog-main">
+          <label class="searchbox" for="search"><svg class="icon" aria-hidden="true"><use href="#s-search"/></svg><input id="search" type="search" placeholder="搜索论文、机构、机器人或任务" autocomplete="off" aria-label="搜索论文、机构、机器人或任务"></label>
+          <div class="list-head"><p id="result-count" role="status" aria-live="polite"></p><span>资料更新于 2026.12.03</span></div>
+          <div id="paper-list" class="paper-list" aria-label="研究列表"></div>
+          <div id="pages" class="pages" role="navigation" aria-label="论文分页"></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="film-section" id="films" aria-labelledby="film-heading"><div class="wrap">
+      <div class="section-title">
+        <div><p class="kicker">Real-world demos</p><h2 id="film-heading">真机演示</h2></div>
+      </div>
+      <div class="media-filters" aria-label="筛选真机演示">
+        <label class="select-filter"><span>任务类型</span><select id="film-task" aria-label="演示任务类型"></select></label>
+        <label class="select-filter"><span>素材形式</span><select id="film-kind" aria-label="演示素材形式"></select></label>
+        <label class="select-filter"><span>所属研究</span><select id="film-work" aria-label="演示所属研究"></select></label>
+        <label class="select-filter"><span>机器人品牌</span><select id="film-brand" aria-label="演示机器人品牌"></select></label>
+      </div>
+      <div class="film-toolbar"><p id="film-count" role="status" aria-live="polite"></p><div class="film-tools"><label><input type="checkbox" id="film-company">只看企业模型</label><button type="button" id="clear-media" class="reset"><svg class="icon" aria-hidden="true"><use href="#s-reset"/></svg>清除筛选</button></div></div>
+      <div class="film-grid" id="film-grid"></div>
+      <div class="pages film-pages" id="film-pages" role="navigation" aria-label="真机演示分页"></div>
+    </div></section>
+
+    <section aria-label="专题阅读" class="reading-routes wrap">
+      <a href="realman.html" class="route-card" id="realman"><span class="kicker">Hardware dossier</span><h2>睿尔曼专题</h2><p>机械臂型号、真机任务与硬件证据。</p><span class="route-link">查阅平台档案<svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></span></a>
+      <a href="guide.html" class="route-card"><span class="kicker">Evaluation benchmarks</span><h2>具身评测基准指南</h2><p>从桌面操作到真机装配，查阅任务设置与计分规则。</p><span class="route-link">浏览评测基准<svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer"><a href="#top" class="wordmark"><img src="favicon.svg?v=arm" alt="" width="30" height="30"><span class="brand-stack"><strong>具身手记</strong><small>EMBODIED FIELDNOTES</small></span></a><a href="#top">回到页首</a></div></footer>
+  <dialog id="detail" aria-labelledby="detail-name"><div class="dialog-top"><span id="detail-type"></span><button type="button" id="close-detail" class="close" aria-label="关闭详情"><svg class="icon" aria-hidden="true"><use href="#s-x"/></svg></button></div><div id="detail-content"></div></dialog>
+  <noscript>请启用 JavaScript 以查阅研究条目并观看真机影像。</noscript>
+</body></html>
